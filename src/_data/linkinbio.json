@@ -1,0 +1,102 @@
+{
+  "name": "Kara Lilly",
+  "bio": "Wife, Mama, Catholic Creative.\nSharing about faith and life.",
+  "heroImage": "/assets/headshots/Everything-is-Grace-Podcast-Kara-Loryn-Lilly-0018.jpg",
+  "social": {
+    "instagram": "https://www.instagram.com/karalorynlilly/",
+    "youtube": "https://www.youtube.com/channel/UC-9BGtTlGhEQIUGX39JGgUw",
+    "pinterest": "#",
+    "spotify": "https://open.spotify.com/show/1W1xnSQMTe48VJ6fmw6UD9",
+    "apple": "https://podcasts.apple.com/us/podcast/the-everything-is-grace-podcast/id1798885593"
+  },
+  "calendar": {
+    "show": true,
+    "eyebrow": "New for 2027",
+    "title": "The Intentional Home Calendar",
+    "tagline": "Plan your year with purpose. Live it with grace.",
+    "launchDate": "2026-12-18T09:00:00-05:00",
+    "notifyUrl": "https://karalorynlilly.myflodesk.com/ymlkgbmsk9",
+    "shopUrl": "#"
+  },
+  "linksAfterCalendar": [
+    {
+      "title": "Free Planning Guide",
+      "description": "A Humble Starter Guide to Planning Your Year (and then entrusting it to Jesus)",
+      "url": "#",
+      "icon": "calendar"
+    }
+  ],
+  "newsletter": {
+    "show": true,
+    "eyebrow": "The Newsletter",
+    "title": "Join Grace Notes",
+    "description": "Gentle reminders that life is sacred, from my inbox to yours.",
+    "subscribeUrl": "https://karalorynlilly.substack.com/subscribe",
+    "finePrint": "Free. Unsubscribe anytime."
+  },
+  "currentlyTitle": "Currently…",
+  "currently": [
+    { "label": "Baking", "text": "Sourdough, always", "icon": "bread" },
+    { "label": "Brewing", "text": "Brown sugar latte (hot!)", "icon": "coffee" },
+    { "label": "Reading", "text": "The Little Way of Advent by Fr. Gary Caster", "icon": "book" },
+    { "label": "Loving", "text": "The Traitors reality series", "icon": "heart" }
+  ],
+  "podcast": {
+    "show": true,
+    "bannerImage": "/assets/headshots/Everything-is-Grace-Podcast-Kara-Loryn-Lilly-0005.jpg",
+    "title": "Everything is Grace",
+    "subtitle": "Podcast",
+    "badge": "Start here!",
+    "intro": "The three episodes I'd play for you first.",
+    "episodes": [
+      { "title": "Welcome to the Everything is Grace Podcast", "url": "https://karalorynlilly.substack.com/p/intro-welcome-to-the-everything-is-d80" },
+      { "title": "How I began to find God in everything", "url": "https://karalorynlilly.substack.com/p/01-how-i-began-to-find-god-in-everything-650" },
+      { "title": "Grace begins in you: how your thoughts shape your faith & life", "url": "https://karalorynlilly.substack.com/p/02-grace-begins-in-you-how-your-thoughts-902" }
+    ]
+  },
+  "linksAfterPodcast": [
+    {
+      "title": "Our Son's Story",
+      "url": "https://francisroylilly.com/",
+      "image": "/assets/links/sons-story.jpg"
+    }
+  ],
+  "favoritesTitle": "My Favorites",
+  "favorites": [
+    {
+      "title": "My Amazon Storefront",
+      "description": "Sourdough, coffee, homeschool, gadgets & all the things",
+      "url": "https://a.co/d/0i9KNn9P",
+      "image": "/assets/links/all-the-things.jpg"
+    },
+    {
+      "title": "Blessed is She",
+      "description": "Catholic studies & devotionals",
+      "url": "https://blessedisshe.net/?ref=KARALILLY",
+      "image": "/assets/links/blessed-is-she.jpg",
+      "code": "KARA10",
+      "codeLabel": "10% off"
+    },
+    {
+      "title": "Get Your Pink Back",
+      "description": "My favorite motherhood apparel",
+      "url": "https://getyourpinkback.com/?sca_ref=8985346.Bpdn2HAOOdN",
+      "image": "/assets/links/get-your-pink-back.jpg"
+    },
+    {
+      "title": "Primally Pure",
+      "description": "Natural skincare I love",
+      "url": "https://primallypure.com/KARALORYNLILLY",
+      "image": "/assets/links/primally-pure.jpg"
+    },
+    {
+      "title": "Jenessa Wait",
+      "description": "Christian home decor",
+      "url": "https://shop.jenessawait.com/karaloryn",
+      "image": "/assets/links/jenessa-wait.jpg",
+      "code": "KARALORYN",
+      "codeLabel": "15% off"
+    }
+  ],
+  "disclosure": "Some links are affiliate links. I may earn a small commission at no cost to you.\nAs an Amazon Associate I earn from qualifying purchases."
+}

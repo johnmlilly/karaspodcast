@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{{ title }}</title>
+        <link rel="canonical" href="https://karalorynlilly.com{{ page.url }}">
+        <link rel="icon" type="image/x-icon" href="/assets/logo/klp_favicon.png">
+        <link rel="stylesheet" href="/styles/tokens.css">
+        {%- for sheet in stylesheets %}
+        <link rel="stylesheet" href="{{ sheet }}">
+        {%- endfor %}
+        {% metagen
+            title=title,
+            desc=description,
+            url='https://karalorynlilly.com' + page.url,
+            img=image,
+            img_alt=title,
+            generator='eleventy'
+        %}
+        <script defer data-domain="karalorynlilly.com" src="https://plausible.io/js/script.file-downloads.outbound-links.js"></script>
+        <script type="text/javascript">
+            (function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "t25ph5brf3");
+        </script>
+        {%- for script in scripts %}
+        <script defer src="{{ script }}"></script>
+        {%- endfor %}
+    </head>
+    <body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
+        {{ content | safe }}
+    </body>
+</html>

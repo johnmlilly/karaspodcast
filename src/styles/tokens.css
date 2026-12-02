@@ -1,0 +1,71 @@
+/* //////////////////////
+  Design tokens + brand fonts
+  Shared by style.css (main site) and links.css (/links page).
+  /////////////////////// */
+
+:root {
+  --fs-small: 0.75rem;
+  --fs-default: 1rem;
+  --fs-medium: 1.5rem;
+  --fs-300: 0.9375rem;
+  --fs-400: 1.0625rem;
+  --fs-500: 1.375rem;
+  --fs-600: 1.875rem;
+  --fs-700: 2rem;
+  --fs-xl: 3rem;
+
+  --ff-body: "Outfit-Regular", sans-serif;
+  --ff-heading: "Vegawanty", serif;
+  --ff-sub-heading: "Brooklyn Normal", serif;
+  --letter-spacing: 0.125em;
+
+  --fw-400: 400;
+  --fw-700: 700;
+  --fw-900: 900;
+  --clr-white: white;
+  --clr-black-200: #403E40;
+
+  --clr-primary-forest: #66806b;
+  --clr-primary-blush: #D4987C;
+  --plyr-color-main: var(--clr-primary-forest);
+  --clr-secondary-olive: #C4CCB0;
+  --clr-secondary-lace: #FBDED8;
+  --clr-secondary-200: #724027;
+  --clr-secondary-tan: #E3CEBF;
+
+  --clr-accent-sand: #F4F1EE;
+  --clr-accent-paper: #FCF9F7;
+
+  --clr-neutral-100: hsla(0, 0%, 100%, 1);
+  --clr-neutral-300: hsla(0, 0%, 50%, 1);
+  --clr-neutral-400: hsla(0, 0%, 40%, 1);
+  --clr-neutral-500: hsla(0, 0%, 60%, 1);
+  --clr-neutral-900: hsla(0, 0%, 10%, 1);
+}
+
+/* Vegawanty Font */
+@font-face {
+  font-family: "Vegawanty";
+  font-style: normal;
+  font-weight: 400;
+  src: url('/assets/fonts/Vegawanty.woff') format("woff");
+  font-display: swap;
+}
+
+/* Brooklyn-Normal Font */
+@font-face {
+  font-family: "Brooklyn Normal";
+  font-style: normal;
+  font-weight: 400;
+  src: url('/assets/fonts/Brooklyn-Normal.woff') format("woff");
+  font-display: swap;
+}
+
+/* Outfit-Regular Font */
+@font-face {
+  font-family: "Outfit-Regular";
+  font-style: normal;
+  font-weight: 400;
+  src: url('/assets/fonts/Outfit-Regular.woff') format("woff");
+  font-display: swap;
+}
