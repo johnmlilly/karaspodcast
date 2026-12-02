@@ -932,7 +932,7 @@ button:disabled,
 
 form {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 2rem;
 }
 
@@ -974,12 +974,19 @@ input::placeholder, textarea::placeholder {
 textarea {
   min-height: 13rem;
   margin-bottom: 1rem;
-  resize: none;
+  resize: vertical;
 }
 
-textarea {
-  height: 100px;
-  resize: vertical;
+/* reCAPTCHA widget is a fixed 304px; scale it down on very narrow screens */
+.form-recaptcha {
+  margin-block: 0 1rem;
+}
+
+@media (max-width: 360px) {
+  .form-recaptcha {
+    transform: scale(0.85);
+    transform-origin: left top;
+  }
 }
 
 /* //////////////////////

@@ -131,39 +131,38 @@ description: 'Everything is Grace podcast explores God’s grace in life’s joy
     <h2>Be a Guest on the Podcast!</h2>
     <p>Do you have a story of God’s grace to share? Are you passionate about faith-filled living, relationships, personal growth, or Catholic life? I’d love to hear from you!</p>
     <div class="form-container">
-    <form netlify netlify-honeypot="bot-field" data-netlify-recaptcha="true">
-      <div class="form-group" method="POST" name="contact">
-            <div class="sr-only">
-              <label>
-                Enter your phone number (optional):
-                <input name="bot-field" />
-              </label>
-            </div>
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true">
+      <div class="form-group">
+          <div class="sr-only">
+            <label>
+              Enter your phone number (optional):
+              <input name="bot-field" />
+            </label>
+          </div>
           <div>
             <label for="fullName">Full Name</label>
-            <input type="text" id="fullName" name="fullName" required minlength="2" pattern="[A-Za-z\s]+" placeholder="FULL NAME">
+            <input type="text" id="fullName" name="fullName" required minlength="2" autocomplete="name" placeholder="FULL NAME">
           </div>
           <div>
             <label for="businessName">Business Name</label>
-            <input type="text" id="businessName" name="businessName" required minlength="2" pattern="[A-Za-z0-9\s]+"placeholder="BUSINESS NAME">
+            <input type="text" id="businessName" name="businessName" required minlength="2" autocomplete="organization" placeholder="BUSINESS NAME">
           </div>
           <div>
             <label for="email">Email</label>
-            <input type="email" id="email" name="email" required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"placeholder="EMAIL ADDRESS">
+            <input type="email" id="email" name="email" required autocomplete="email" placeholder="EMAIL ADDRESS">
           </div>
           <div>
             <label for="website">Website</label>
-            <input type="url" id="website" name="website" required placeholder="WEBSITE">      
+            <input type="url" id="website" name="website" required autocomplete="url" placeholder="WEBSITE">
           </div>
-        </div>
-        <div class="form-group">
+      </div>
+      <div class="form-group">
         <div>
           <label for="topic">Topic of Discussion</label>
-          <textarea id="topic" name="topic" required placeholder="TOPIC OF DISCUSSION">
-          </textarea>
+          <textarea id="topic" name="topic" required placeholder="TOPIC OF DISCUSSION"></textarea>
+          <div class="form-recaptcha" data-netlify-recaptcha="true"></div>
           <button class="btn--secondary" type="submit">SUBMIT</button>
         </div>
-        <div style="margin-block: 1.5rem 0;" data-netlify-recaptcha="true"></div>
       </div>
     </form>
   </div>
