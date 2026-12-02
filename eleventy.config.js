@@ -8,7 +8,6 @@ export default async function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy('./src/fonts/font.woff');
   eleventyConfig.addPassthroughCopy('./src/assets');
   eleventyConfig.addPassthroughCopy('./src/scripts');
-  eleventyConfig.addPassthroughCopy('./src/admin');
   eleventyConfig.addPassthroughCopy("./src/robots.txt");
 
   // Watch images for the image pipeline.

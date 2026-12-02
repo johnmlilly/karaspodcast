@@ -1,0 +1,160 @@
+# Pages CMS configuration — https://pagescms.org/docs/configuration/
+# Editors sign in at https://app.pagescms.org. Kara is invited as an
+# email collaborator (no GitHub account needed). Every save is a commit
+# to the selected branch (main), which triggers a deploy.
+
+media:
+  - name: links
+    label: Link Photos
+    input: src/assets/links
+    output: /assets/links
+    categories: [image]
+    rename: safe
+  - name: headshots
+    label: Headshots
+    input: src/assets/headshots
+    output: /assets/headshots
+    categories: [image]
+    rename: safe
+
+settings:
+  content:
+    merge: true # keep any JSON keys not described below
+
+components:
+  icon:
+    type: select
+    options:
+      values: [calendar, leaf, heart, book, coffee, bread, headphones, tv]
+  linkList:
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.title}'
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: Description, type: string }
+      - { name: url, label: URL, type: string, required: true }
+      - name: image
+        label: Photo
+        type: image
+        description: Square photo. If empty, the icon below is shown.
+        options: { media: links }
+      - { name: icon, label: Icon (if no photo), component: icon }
+      - { name: code, label: Discount Code, type: string, description: Adds a tap-to-copy button. }
+      - { name: codeLabel, label: Code Label, type: string, description: e.g. 10% off }
+
+content:
+  - name: linkinbio
+    label: Links Page (/links)
+    type: file
+    path: src/_data/linkinbio.json
+    format: json
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: bio, label: Bio, type: text, description: Line breaks are kept. }
+      - name: heroImage
+        label: Hero Photo
+        type: image
+        options: { media: headshots }
+      - name: social
+        label: Social Links
+        type: object
+        description: Leave a field empty to hide that icon.
+        fields:
+          - { name: instagram, label: Instagram, type: string }
+          - { name: youtube, label: YouTube, type: string }
+          - { name: pinterest, label: Pinterest, type: string }
+          - { name: spotify, label: Spotify, type: string }
+          - { name: apple, label: Apple Podcasts, type: string }
+      - name: calendar
+        label: Calendar Countdown
+        type: object
+        fields:
+          - { name: show, label: Show, type: boolean, default: true }
+          - { name: eyebrow, label: Eyebrow, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: tagline, label: Tagline, type: string }
+          - name: launchDate
+            label: Launch Date
+            type: date
+            default: ""
+            description: Countdown runs until this time, then the button switches to the Shop URL. Leave empty to hide the countdown.
+            options:
+              time: true
+              format: "yyyy-MM-dd'T'HH:mm:ssXXX"
+          - { name: notifyUrl, label: Get Notified URL (before launch), type: string }
+          - { name: shopUrl, label: Shop URL (after launch), type: string }
+      - { name: linksAfterCalendar, label: Links Under the Calendar, component: linkList }
+      - name: newsletter
+        label: Grace Notes Signup
+        type: object
+        fields:
+          - { name: show, label: Show, type: boolean, default: true }
+          - { name: eyebrow, label: Eyebrow, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: description, label: Description, type: string }
+          - { name: subscribeUrl, label: Substack Subscribe URL, type: string }
+          - { name: finePrint, label: Fine Print, type: string }
+      - { name: currentlyTitle, label: Currently Heading, type: string }
+      - name: currently
+        label: Currently…
+        type: object
+        description: Looks best with an even number (2, 4, 6).
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.label}: {fields.text}'
+        fields:
+          - { name: label, label: Label, type: string, description: e.g. Reading }
+          - { name: text, label: Text, type: string }
+          - { name: icon, label: Icon, component: icon }
+      - name: podcast
+        label: Podcast (Start Here)
+        type: object
+        fields:
+          - { name: show, label: Show, type: boolean, default: true }
+          - name: bannerImage
+            label: Banner Photo
+            type: image
+            options: { media: headshots }
+          - { name: title, label: Title, type: string }
+          - { name: subtitle, label: Subtitle, type: string }
+          - { name: badge, label: Badge, type: string }
+          - { name: intro, label: Intro, type: string }
+          - name: episodes
+            label: Episodes
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{fields.title}'
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: url, label: URL, type: string }
+      - { name: linksAfterPodcast, label: Links Under the Podcast, component: linkList }
+      - { name: favoritesTitle, label: Favorites Heading, type: string }
+      - { name: favorites, label: Favorites, component: linkList }
+      - { name: disclosure, label: Affiliate Disclosure, type: text }
+
+  - name: testimonials
+    label: Testimonials
+    type: collection
+    path: src/testimonials
+    format: yaml-frontmatter
+    exclude: [testimonials.json]
+    filename: '{slug}.md'
+    view:
+      primary: name
+      fields: [name, date]
+      sort: [date, name]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: quote, label: Quote, type: text, required: true }
+      - name: date
+        label: Date Added
+        type: date
+        required: true
+        options: { format: yyyy-MM-dd }
