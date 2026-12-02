@@ -1,42 +1,80 @@
 # Kara's Podcast
 
-Kara's Podcast is a modern, mobile-friendly platform designed for hosting and managing podcast episodes. Built with [Eleventy](https://www.11ty.dev/), it uses [Pages CMS](https://pagescms.org/) for content management and delivers a clean, user-focused experience. The template for this repository is taken from Kevin Powell's [JAMStack Blog Starter](https://github.com/kevin-powell/JAMStack-blog-starter).
+Website for Kara Loryn Lilly's *Everything is Grace* podcast at
+[karalorynlilly.com](https://karalorynlilly.com): a landing page with episodes
+from the Substack feed, a guest inquiry form, and a `/links` link-in-bio page.
 
-## Purpose
-The platform aims to provide an accessible and engaging way for listeners to enjoy podcasts, especially on mobile devices, while offering content creators a simple system to upload and manage episodes.
+## Stack
 
-## Features
-- Mobile-friendly design optimized for smartphones and tablets
-- Trending episodes section to showcase popular content
-- Easy-to-use audio playback with controls and progress tracking
-- Content management through Pages CMS
-- Support for custom episode artwork and metadata
+- **[Astro 7](https://astro.build/)**: pages are prerendered to static HTML
+- **[Cloudflare Workers](https://developers.cloudflare.com/workers/)**: hosting via `@astrojs/cloudflare`; the contact form runs as an Astro Action in the Worker
+- **[Pages CMS](https://pagescms.org/)**: git-based CMS; editors sign in by email, no GitHub account needed
+- **Cloudflare Turnstile + Email Service**: spam protection and delivery for the contact form
+- Episodes come from the Substack podcast RSS at build time
 
-## Technology Stack
-- **[Eleventy](https://www.11ty.dev/)**: Static site generator for fast, lightweight builds
-- **[Pages CMS](https://pagescms.org/)**: Git-based CMS; editors sign in by email, no GitHub account needed
-- **[Netlify](https://www.netlify.com/)**: Hosting and deployment platform with CDN, Image CDN, and Auth0 integration
-- **HTML, CSS, JavaScript**: Core frontend technologies
+Decisions are recorded in [`docs/adr/`](docs/adr/). The roadmap (including the
+planned move to EmDash) is in [`blueprint/build-plan.md`](blueprint/build-plan.md).
 
-## Getting Started
-To run the project locally:
-1. Clone the repo:
-   ```bash
-   git clone https://github.com/johnmlilly/karaspodcast.git
-   cd karaspodcast
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
-4. Visit `http://localhost:8080` in your browser (or the port specified in the config).
+## Develop
 
-## Usage
-Edit the Links page and testimonials at [app.pagescms.org](https://app.pagescms.org). Fields are defined in `.pages.yml`; each save commits to `main`. The site is hosted on Netlify, leveraging its CDN for fast performance and Image CDN for optimized images.
+Requires Node 22.23.4 or newer.
+
+```bash
+npm install
+npm run dev       # Astro dev server (workerd) at http://localhost:4321
+npm run check     # type check
+npm run preview   # production build served by wrangler
+```
+
+To test the contact form locally, create `.dev.vars` (git-ignored) with
+Cloudflare's Turnstile test secret and any address:
+
+```
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+CONTACT_TO=you@example.com
+```
+
+Locally the email is not sent; wrangler logs it instead.
+
+## Layout
+
+| Path | What |
+| --- | --- |
+| `src/pages/` | `index.astro`, `links/index.astro`, `404.astro` |
+| `src/components/` | header, footer, SEO, testimonials, contact form, link cards |
+| `src/actions/index.ts` | contact form Action (Turnstile + email) |
+| `src/content.config.ts` | episodes (Substack RSS) and testimonials collections |
+| `src/lib/content.ts` | the one place pages read content from |
+| `src/data/linkinbio.json` | `/links` content (Pages CMS) |
+| `src/content/testimonials/` | testimonials (Pages CMS) |
+| `src/assets/` | images optimized at build (CMS photos live here) |
+| `public/` | CSS, fonts, logos, plain scripts, served as-is |
+
+## Deploy
+
+```bash
+npm run deploy    # astro build && wrangler deploy
+```
+
+One-time Cloudflare setup:
+
+1. **Turnstile:** create a widget for `karalorynlilly.com` (and the workers.dev
+   host while previewing). Set the site key as the `PUBLIC_TURNSTILE_SITE_KEY`
+   build variable and the secret with `npx wrangler secret put TURNSTILE_SECRET_KEY`.
+2. **Email Routing:** enable it on karalorynlilly.com and add and verify Kara's
+   inbox as a destination address. Then run `npx wrangler secret put CONTACT_TO`
+   with that address.
+3. **Workers Builds (optional):** connect this GitHub repo to the `karaspodcast`
+   Worker so pushes to `main` deploy, and add a daily deploy-hook trigger to
+   pick up new episodes.
+4. **Custom domain:** uncomment `routes` in `wrangler.jsonc` once the preview
+   is approved.
+
+## Editing content
+
+Edit the Links page and testimonials at [app.pagescms.org](https://app.pagescms.org).
+Fields are defined in `.pages.yml`, and each save commits to `main`.
 
 ## License
-This project is licensed under the MIT License. See the `LICENSE` file for details.
+
+MIT. See `LICENSE`.

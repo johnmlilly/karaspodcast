@@ -1,0 +1,74 @@
+---
+// "Be a guest" form. Posts to the `contact` Astro Action, which verifies
+// Turnstile and emails Kara via the Cloudflare send_email binding.
+import { PUBLIC_TURNSTILE_SITE_KEY } from 'astro:env/client';
+---
+<div class="form-container">
+  <form id="contact-form" method="POST">
+    <div class="form-group">
+      <div class="sr-only" aria-hidden="true">
+        <label>
+          Enter your phone number (optional):
+          <input name="botField" tabindex="-1" autocomplete="off" />
+        </label>
+      </div>
+      <div>
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" name="fullName" required minlength="2" maxlength="200" autocomplete="name" placeholder="FULL NAME" />
+      </div>
+      <div>
+        <label for="businessName">Business Name</label>
+        <input type="text" id="businessName" name="businessName" required minlength="2" maxlength="200" autocomplete="organization" placeholder="BUSINESS NAME" />
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required maxlength="320" autocomplete="email" placeholder="EMAIL ADDRESS" />
+      </div>
+      <div>
+        <label for="website">Website</label>
+        <input type="url" id="website" name="website" required maxlength="500" autocomplete="url" placeholder="WEBSITE" />
+      </div>
+    </div>
+    <div class="form-group">
+      <div>
+        <label for="topic">Topic of Discussion</label>
+        <textarea id="topic" name="topic" required maxlength="5000" placeholder="TOPIC OF DISCUSSION"></textarea>
+        <div class="form-recaptcha cf-turnstile" data-sitekey={PUBLIC_TURNSTILE_SITE_KEY}></div>
+        <button class="btn--secondary" type="submit">SUBMIT</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </form>
+</div>
+
+<script is:inline async defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
+
+<script>
+  import { actions, isInputError } from 'astro:actions';
+
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  const status = form?.querySelector<HTMLElement>('.form-status');
+  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity() || !status || !button) return;
+
+    button.disabled = true;
+    status.textContent = 'Sending…';
+
+    const { error } = await actions.contact(new FormData(form));
+
+    if (!error) {
+      form.reset();
+      status.textContent = 'Thank you! Your message was sent.';
+    } else if (isInputError(error)) {
+      status.textContent = 'Please check the highlighted fields and try again.';
+    } else {
+      status.textContent = error.message || 'Sorry, something went wrong. Please try again.';
+    }
+    // Turnstile tokens are single use.
+    (window as Window & { turnstile?: { reset: () => void } }).turnstile?.reset();
+    button.disabled = false;
+  });
+</script>

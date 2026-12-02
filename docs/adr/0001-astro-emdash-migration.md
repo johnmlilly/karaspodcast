@@ -1,6 +1,6 @@
 # ADR-0001: Migrate karalorynlilly.com to Astro, then evaluate EmDash CMS
 
-**Status:** Proposed
+**Status:** Proposed — Phase 1 superseded by [ADR-0002](0002-astro-on-cloudflare-workers.md)
 **Date:** 2026-12-01
 **Deciders:** John (developer), Kara (editor, for the CMS decision)
 **Research:** [reports/Astro EmDash migration plan.md](../../reports/Astro%20EmDash%20migration%20plan.md)

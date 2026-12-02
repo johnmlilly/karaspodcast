@@ -1,0 +1,35 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "karaspodcast",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true },
+
+  // Runtime config. Secrets (TURNSTILE_SECRET_KEY, CONTACT_TO) are set with
+  // `wrangler secret put` and never committed. The public Turnstile site key
+  // is a build-time variable (PUBLIC_TURNSTILE_SITE_KEY), see astro.config.mjs.
+  "vars": {
+    "CONTACT_FROM": "podcast@karalorynlilly.com"
+  },
+
+  // Contact form mail. Sending to a verified Email Routing destination
+  // address is free on Workers Free.
+  "send_email": [{ "name": "EMAIL" }]
+
+  // Custom domain: add after the workers.dev preview is approved.
+  // "routes": [
+  //   { "pattern": "karalorynlilly.com", "custom_domain": true },
+  //   { "pattern": "www.karalorynlilly.com", "custom_domain": true }
+  // ]
+
+  // EmDash (later): D1 database, R2 media bucket and a per-minute cron.
+  // "d1_databases": [{ "binding": "DB", "database_name": "karaspodcast", "database_id": "<id>" }],
+  // "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "karaspodcast-media" }],
+  // "triggers": { "crons": ["* * * * *"] }
+}

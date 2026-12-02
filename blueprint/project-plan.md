@@ -1,51 +1,77 @@
 # Project Plan
 
-> One of the two planning docs you provide. Use as much detail as the project
-> needs, including rationale, constraints, examples, edge cases, and explicit
-> exclusions that should guide later feature work. Draft it directly, develop it
-> through any AI conversation, or optionally run `/discovery` for a guided deep
-> planning session. The content is always yours to direct. When it is filled in,
-> run `/overview` to generate the project overview from this plus `build-plan.md`.
-
 ## 1. Problem - What problem are we solving?
 
-Add the problem that this project solves and its main purpose
+karalorynlilly.com is the home of Kara Loryn Lilly's *Everything is Grace*
+podcast: a landing page that introduces the show and its host, lists episodes,
+collects guest inquiries, and a `/links` link-in-bio page for Instagram. Kara
+must be able to update content herself without touching code or GitHub.
 
 ## 2. Users - Who is this for?
 
-What kind of users are you focusing on? eg. new programmers, college students, single people
+- **Listeners and visitors** arriving from Instagram, Substack and podcast apps.
+- **Prospective guests** sending an inquiry through the contact form.
+- **Kara**, the only content editor. Not technical; needs an email (non-GitHub)
+  login.
+- **John**, the developer.
 
 ## 3. Features - What does the MVP need?
 
-High level list of features. One line each, don't go into deep detail
+- Home page: hero, featured intro episode with audio player, foundational
+  episode list, host bio, recent episodes, testimonials slider, guest form.
+- `/links` page driven by CMS data (socials, calendar countdown, newsletter
+  signup, "currently" tiles, podcast picks, affiliate links with codes).
+- Episodes pulled from the Substack podcast RSS feed.
+- Guest contact form with spam protection, emailed to Kara.
+- CMS editing for `/links` and testimonials.
 
 ## 4. Data - What are we storing?
 
-List of data that will be stored eg. users, products, stats
+- `src/data/linkinbio.json` — `/links` content (Pages CMS file).
+- `src/content/testimonials/*.md` — testimonials (Pages CMS collection).
+- `src/assets/{links,headshots}` — CMS-managed photos.
+- Episodes are **not stored**; Substack RSS is the source of truth.
+- Contact form submissions are emailed, not stored.
 
 ## 5. Tech - What stack are we using?
 
-The stack this project will use eg. Next.js, Neon Postgres, ShadCN UI, Claude Haiku for content generation
+- Astro 7, prerendered pages, TypeScript, content collections with Zod schemas.
+- `@astrojs/cloudflare` adapter on Cloudflare Workers (static assets + one
+  on-demand route for the contact Action).
+- Pages CMS (git-based, email-invited collaborators) for now; EmDash is the
+  planned next CMS (see `docs/adr/`).
+- Cloudflare Turnstile + Email Service `send_email` binding for the form.
+- Plausible and Microsoft Clarity analytics; Plyr audio player; a11y-slider.
 
 ## 6. Monetize - How will this make money?
 
-Explain how you plan to make money. eg. Ads, memberships, etc
+Not a revenue product. Affiliate links and discount codes on `/links`.
 
 ## 7. UI/UX - How should this look and feel?
 
-Describe the look and feel. Add examples if you want
+Keep the existing brand design (tokens in `public/styles/tokens.css`: Brooklyn,
+Outfit and Vegawanty fonts; forest green and blush palette). The Astro port is
+a 1:1 visual migration, not a redesign.
 
 ## 8. Deployment - Where and how will this ship?
 
-Target host if known, such as Render or Vercel. Include app type, build command,
-start command or output directory, env vars by name, database or storage needs,
-workers or cron jobs, health check path, and domain notes if you know them.
+- Host: Cloudflare Workers, Worker name `karaspodcast`. Config: `wrangler.jsonc`.
+- Build: `npm run build` (output `dist/`). Deploy: `npm run deploy`, or Workers
+  Builds connected to the GitHub repo.
+- Node >= 22.23.4.
+- Build variable: `PUBLIC_TURNSTILE_SITE_KEY`.
+- Worker secrets: `TURNSTILE_SECRET_KEY`, `CONTACT_TO` (Kara's verified Email
+  Routing destination address). Var: `CONTACT_FROM`.
+- Email Routing must be enabled on karalorynlilly.com.
+- Domain: karalorynlilly.com (DNS already on Cloudflare). Attach as a Worker
+  custom domain at cutover; Netlify stays as rollback until then.
+- New episodes need a rebuild (deploy hook or scheduled build) until EmDash's
+  live collections replace build-time fetching.
 
-## 9. Usage model and constraints (optional)
+## 9. Usage model and constraints
 
-Record only what is known and relevant: expected user count and approximate scale;
-local, internal, or internet-facing operation; trusted or adversarial users;
-single-tenant or multi-tenant use when applicable; required security, compliance,
-availability, or audit constraints; and explicit non-requirements. Leave this
-section unanswered when those facts are not established. Unknown does not mean
-enterprise, hostile, multi-tenant, or single-user.
+- Small public brochure site; low traffic. Internet-facing; form is the only
+  untrusted input.
+- Must fit Cloudflare Workers Free limits.
+- Single editor; no multi-tenant or audit requirements.
+- Non-requirements: user accounts, payments, storing submissions.

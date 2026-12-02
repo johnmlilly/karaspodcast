@@ -1,0 +1,22 @@
+---
+import { padEpisodeNumber } from '../lib/format';
+
+interface Props {
+  episodes: { title: string; url: string; image: string | null; episodeNumber: number }[];
+}
+const { episodes } = Astro.props;
+---
+{episodes.map((episode) => (
+  <div class="recent-episodes--cards">
+    {episode.image && <img src={episode.image} alt={episode.title} loading="lazy" decoding="async" />}
+    <span>EPISODE {padEpisodeNumber(episode.episodeNumber)}</span>
+    <h3>
+      <a href={episode.url}>{episode.title}</a>
+    </h3>
+    <div class="recent-episodes-cta-container">
+      <p>
+        <a href={episode.url} class="listen-now">Listen Now &rarr;</a>
+      </p>
+    </div>
+  </div>
+))}
