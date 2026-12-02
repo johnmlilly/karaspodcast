@@ -1,0 +1,39 @@
+---
+import Seo from '../components/Seo.astro';
+import Analytics from '../components/Analytics.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+const { title = 'Everything is Grace Podcast', description, image } = Astro.props;
+const fullTitle = `${title} | Everything is Grace Podcast`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/assets/logo/klp_favicon.png" />
+    <link rel="stylesheet" href="/styles/tokens.css" />
+    <link rel="stylesheet" href="/styles/slider.css" />
+    <link rel="stylesheet" href="/styles/style.css" />
+    <link rel="stylesheet" href="/styles/player.css" />
+    <script is:inline defer src="/scripts/main.js"></script>
+    <Seo title={fullTitle} description={description} image={image} imageAlt={`Cover art for ${title}`} />
+    <Analytics />
+    <style is:global>
+      .bg-lazy-image { background-image: none !important; }
+    </style>
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

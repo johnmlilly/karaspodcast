@@ -49,7 +49,7 @@ content:
   - name: linkinbio
     label: Links Page (/links)
     type: file
-    path: src/_data/linkinbio.json
+    path: src/data/linkinbio.json
     format: json
     fields:
       - { name: name, label: Name, type: string, required: true }
@@ -141,9 +141,8 @@ content:
   - name: testimonials
     label: Testimonials
     type: collection
-    path: src/testimonials
+    path: src/content/testimonials
     format: yaml-frontmatter
-    exclude: [testimonials.json]
     filename: '{slug}.md'
     view:
       primary: name

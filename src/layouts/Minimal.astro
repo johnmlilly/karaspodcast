@@ -1,0 +1,30 @@
+---
+import Seo from '../components/Seo.astro';
+import Analytics from '../components/Analytics.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  bodyClass?: string;
+  stylesheets?: string[];
+  scripts?: string[];
+}
+const { title, description, image, bodyClass, stylesheets = [], scripts = [] } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/assets/logo/klp_favicon.png" />
+    <link rel="stylesheet" href="/styles/tokens.css" />
+    {stylesheets.map((href) => <link rel="stylesheet" href={href} />)}
+    <Seo title={title} description={description} image={image} />
+    <Analytics />
+    {scripts.map((src) => <script is:inline defer src={src}></script>)}
+  </head>
+  <body class={bodyClass}>
+    <slot />
+  </body>
+</html>

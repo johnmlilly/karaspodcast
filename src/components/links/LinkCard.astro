@@ -1,0 +1,30 @@
+---
+// One link card. With a discount code, the photo and name link to the shop
+// and a separate button copies the code.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { resolveImage } from '../../lib/images';
+import type { LinkItem } from '../../lib/content';
+
+interface Props {
+  item: LinkItem;
+}
+const { item } = Astro.props;
+const image = resolveImage(item.image);
+---
+{item.code ? (
+  <div class="card">
+    <a href={item.url} tabindex="-1" aria-hidden="true">
+      {image ? <Image src={image} alt="" width={160} /> : <span class="ph"><Icon name={item.icon ?? 'leaf'} /></span>}
+    </a>
+    <div class="txt">
+      <a href={item.url}><b>{item.title}</b>{item.description && <span>{item.description}</span>}</a>
+      <button class="code" type="button" data-code={item.code}>{item.code}{item.codeLabel && ` · ${item.codeLabel}`}</button>
+    </div>
+  </div>
+) : (
+  <a class="card" href={item.url} target="_blank" rel="noopener">
+    {image ? <Image src={image} alt="" width={160} /> : <span class="ph"><Icon name={item.icon ?? 'leaf'} /></span>}
+    <div class="txt"><b>{item.title}</b>{item.description && <span>{item.description}</span>}</div>
+  </a>
+)}
