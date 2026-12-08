@@ -22,7 +22,7 @@
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0",
     "@11ty/eleventy-img": "^6.0.1",
-    "eleventy-plugin-metagen": "^1.8.3",
+    "eleventy-plugin-metagen": "^1.8.5",
     "luxon": "^3.5.0"
   },
   "dependencies": {
