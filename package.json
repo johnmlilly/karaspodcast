@@ -27,10 +27,10 @@
   "homepage": "https://github.com/johnmlilly/karaspodcast#readme",
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.10",
+    "@videojs/html": "^10.10.0",
     "a11y-slider": "^0.4.22",
     "astro": "^7.4.14",
-    "fast-xml-parser": "^5.12.1",
-    "plyr": "^3.8.5"
+    "fast-xml-parser": "^5.12.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

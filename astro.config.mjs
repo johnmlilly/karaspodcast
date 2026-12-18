@@ -38,7 +38,7 @@ export default defineConfig({
         ],
       },
       styleDirective: {
-        // Third-party widgets (Plyr, Turnstile, SnapWidget) set inline styles.
+        // Third-party widgets (Video.js, Turnstile, SnapWidget) set inline styles.
         resources: ["'self'", "'unsafe-inline'"],
       },
     },
