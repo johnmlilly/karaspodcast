@@ -22,11 +22,10 @@
   // address is free on Workers Free.
   "send_email": [{ "name": "EMAIL" }],
 
-  // Custom domains: the Worker serves the apex and www.
-  "routes": [
-    { "pattern": "karalorynlilly.com", "custom_domain": true },
-    { "pattern": "www.karalorynlilly.com", "custom_domain": true }
-  ]
+  // Custom domains (karalorynlilly.com, www) are attached in the Cloudflare
+  // dashboard, not here. Keep workers.dev on explicitly: Wrangler turns it
+  // off when routes are configured and this is unset.
+  "workers_dev": true
 
   // EmDash (later): D1 database, R2 media bucket and a per-minute cron.
   // "d1_databases": [{ "binding": "DB", "database_name": "karaspodcast", "database_id": "<id>" }],
