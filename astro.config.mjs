@@ -33,12 +33,12 @@ export default defineConfig({
           'https://plausible.io',
           'https://www.clarity.ms',
           'https://*.clarity.ms',
-          'https://snapwidget.com',
+          'https://cdn.lightwidget.com',
           'https://challenges.cloudflare.com',
         ],
       },
       styleDirective: {
-        // Third-party widgets (Video.js, Turnstile, SnapWidget) set inline styles.
+        // Third-party widgets (Video.js, Turnstile, LightWidget) set inline styles.
         resources: ["'self'", "'unsafe-inline'"],
       },
     },
