@@ -38,10 +38,14 @@ const featured = oldestFirst[0]; // the intro episode
             <p> Kara introduces the Everything is Grace podcast and shares the story behind how it started and her hopes for where it will go.</p>
             <p><a href={featured?.url}>Listen Now &rarr; </a></p>
         {featured?.audioUrl && (
-          <audio id="player" controls preload="none">
-            <source src={featured.audioUrl} type="audio/mpeg" />
-            Your browser does not support the audio element.
-          </audio>
+          <audio-player>
+            <audio-neutral-skin class="episode-player">
+              <audio preload="none">
+                <source src={featured.audioUrl} type="audio/mpeg" />
+                Your browser does not support the audio element.
+              </audio>
+            </audio-neutral-skin>
+          </audio-player>
         )}
         </div>
     </div>
@@ -153,9 +157,6 @@ const featured = oldestFirst[0]; // the intro episode
 </Base>
 
 <script>
-  import Plyr from 'plyr';
-  import 'plyr/dist/plyr.css';
-
-  const audio = document.querySelector<HTMLAudioElement>('#player');
-  if (audio) new Plyr(audio, { controls: ['play', 'progress', 'duration', 'mute'] });
+  import '@videojs/html/audio/player';
+  import '@videojs/html/audio/neutral-skin';
 </script>
