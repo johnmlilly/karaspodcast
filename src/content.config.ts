@@ -11,13 +11,7 @@ const episodes = defineCollection({
   loader: {
     name: 'substack-rss',
     load: async ({ store, parseData, logger }) => {
-      // Substack 403s the default Node fetch UA from CI/datacenter IPs.
-      const res = await fetch(PODCAST_RSS, {
-        headers: {
-          'User-Agent': 'karaspodcast-site-build (+https://www.karalorynlilly.com)',
-          Accept: 'application/rss+xml, application/xml;q=0.9, */*;q=0.8',
-        },
-      });
+      const res = await fetch(PODCAST_RSS);
       if (!res.ok) throw new Error(`Podcast RSS fetch failed: ${res.status}`);
       const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '' });
       const feed = parser.parse(await res.text());
