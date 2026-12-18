@@ -1,0 +1,18 @@
+---
+// Plausible + Microsoft Clarity, shared by both layouts.
+---
+<script is:inline defer data-domain="karalorynlilly.com" src="https://plausible.io/js/script.file-downloads.outbound-links.js"></script>
+<script>
+  // Microsoft Clarity loader (bundled by Astro so CSP can hash it).
+  type ClarityWindow = Window & { clarity?: { (...args: unknown[]): void; q?: unknown[][] } };
+  const w = window as ClarityWindow;
+  w.clarity =
+    w.clarity ||
+    function (...args: unknown[]) {
+      (w.clarity!.q = w.clarity!.q || []).push(args);
+    };
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.clarity.ms/tag/t25ph5brf3';
+  document.head.appendChild(tag);
+</script>

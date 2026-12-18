@@ -1,14 +1,26 @@
-# dependencies installed by npm
-node_modules
+# dependencies
+node_modules/
 
-# build artefacts
-public/
-css
-.cache
+# build output and caches
+dist/
+.astro/
+.wrangler/
+.cache/
 
-# secrets and errors
+# generated Worker types
+worker-configuration.d.ts
+
+# secrets
 .env
-.log
+.env.*
+.dev.vars
+.dev.vars.*
 
-# macOS related files
+# logs
+*.log
+
+# macOS
 .DS_Store
+
+# local Claude Code settings
+.claude/settings.local.json

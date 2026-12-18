@@ -1,0 +1,32 @@
+---
+import { getTestimonials } from '../lib/content';
+
+const testimonials = await getTestimonials();
+---
+<div class="testimonials">
+  <div class="testimonial-slider">
+    <ul class="slider">
+      {testimonials.map((t) => (
+        <li>
+          <div>"{t.quote}"</div>
+          <p>{t.name}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<script>
+  import A11YSlider from 'a11y-slider';
+
+  const slider = document.querySelector<HTMLElement>('.slider');
+  if (slider) {
+    new A11YSlider(slider, {
+      arrows: true,
+      dots: false,
+      autoplay: true,
+      slidesToShow: 1,
+      autoplaySpeed: 6000,
+    });
+  }
+</script>

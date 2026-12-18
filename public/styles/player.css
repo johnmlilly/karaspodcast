@@ -1,0 +1,9 @@
+/* Video.js audio player (neutral skin). The skin styles itself; only its
+   public custom properties are set here. */
+.episode-player {
+    display: block;
+    width: 100%;
+    --media-accent-color: var(--clr-primary-forest);
+    /* Set explicitly: browsers without contrast-color() can't derive it. */
+    --media-accent-text-color: #fff;
+}
