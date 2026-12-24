@@ -10,4 +10,6 @@ exclude = [
   '^https://([a-z0-9-]+\.)?substack\.com',
   '^https://(www\.)?instagram\.com',
   '^https://(www\.)?facebook\.com',
+  # Works in a browser, but redirects endlessly in CI.
+  '^https://primallypure\.com/KARALORYNLILLY$',
 ]
