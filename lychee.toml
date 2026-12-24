@@ -2,7 +2,8 @@
 
 max_retries = 3
 timeout = 20
-max_redirects = 20
+# Keep cookies like a browser does; some shop links redirect forever without them.
+cookie_jar = "/tmp/lychee-cookies.json"
 accept = ["200..=299", "429"]
 exclude_all_private = true
 
