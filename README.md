@@ -24,7 +24,14 @@ npm install
 npm run dev       # Astro dev server (workerd) at http://localhost:4321
 npm run check     # type check
 npm run preview   # production build served by wrangler
+npm test          # unit tests (Vitest); npm run test:watch to re-run on save
+npm run verify    # type check, tests and build, the same as CI
+npm run audit     # high or critical advisories in runtime dependencies
 ```
+
+`verify` builds with the sample feed in `src/test/podcast-feed.xml`, because
+Substack blocks GitHub's runners. Its `dist/` holds made-up episodes, so don't
+deploy it. `npm run deploy` makes its own build from the live feed.
 
 To test the contact form locally, create `.dev.vars` (git-ignored) with
 Cloudflare's Turnstile test secret and any address:
@@ -44,11 +51,23 @@ Locally the email is not sent; wrangler logs it instead.
 | `src/components/` | header, footer, SEO, testimonials, contact form, link cards |
 | `src/actions/index.ts` | contact form Action (Turnstile + email) |
 | `src/content.config.ts` | episodes (Substack RSS) and testimonials collections |
+| `src/lib/podcastFeed.ts` | turns the podcast RSS into episodes |
 | `src/lib/content.ts` | the one place pages read content from |
 | `src/data/linkinbio.json` | `/links` content (Pages CMS) |
 | `src/content/testimonials/` | testimonials (Pages CMS) |
 | `src/assets/` | images optimized at build (CMS photos live here) |
+| `src/**/*.test.ts`, `src/test/` | unit tests, the sample feed and test stubs |
 | `public/` | CSS, fonts, logos, plain scripts, served as-is |
+
+## Automated checks
+
+| Workflow | When | What |
+| --- | --- | --- |
+| `verify.yml` | pull requests, pushes to `main` | `npm run verify` |
+| `dependency-review.yml` | pull requests; Mondays | blocks new vulnerable dependencies; weekly `npm run audit` |
+| `links.yml` | changes to the links data; Mondays | dead links on the `/links` page (`lychee.toml`) |
+
+Dependabot opens grouped updates on Mondays. None of these deploy.
 
 ## Deploy
 

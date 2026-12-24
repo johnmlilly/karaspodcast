@@ -82,18 +82,18 @@ explicit-only `autopilot` and `continuous`.
 ## Commands
 
 <!-- blueprint:onboarding-required -->
-For a standard Next.js project. Change or remove if you're using something else.
+- Dev server: `npm run dev` (http://localhost:4321)
+- Type check: `npm run check`
+- Tests: `npm test` (Vitest, `src/**/*.test.ts`)
+- Build: `npm run build` (fetches the live Substack feed)
+- Verify: `npm run verify` (type check, tests and build, the same as CI)
+- Production preview: `npm run preview`
+- Dependency audit: `npm run audit`
 
-- Dev server: `npm run dev` (http://localhost:3000)
-- Build: `npm run build`
-- Production server: `npm run start`
-- Lint: `npm run lint`
+Verify builds with the sample feed in `src/test/podcast-feed.xml`, through
+`PODCAST_RSS_FILE`. Never set that variable for a deploy.
 
-Testing is opt-in. If this project does not already have a unit test runner, run
-`/tests` or `$tests` to add one and update this section with the real test
-commands.
-
-Browser testing is also opt-in. Run `/tests browser` or `$tests browser` to add
+Browser testing is opt-in. Run `/tests browser` or `$tests browser` to add
 or normalize a browser harness and document its exact command as `Browser
 tests`. Check and Continuous Mode can then reuse it without installing tooling
 mid-feature.

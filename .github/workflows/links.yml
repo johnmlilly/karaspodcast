@@ -1,0 +1,29 @@
+name: Links
+
+# Checks the external links on the /links page. Links go dead over time, so
+# this runs weekly as well as when the data changes.
+on:
+  pull_request:
+    paths:
+      - 'src/data/linkinbio.json'
+      - 'lychee.toml'
+      - '.github/workflows/links.yml'
+  schedule:
+    - cron: '0 10 * * 1' # weekly, Mondays 10am UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lychee:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --config lychee.toml src/data/linkinbio.json
+          # Raises the GitHub API rate limit for github.com links.
+          token: ${{ github.token }}
