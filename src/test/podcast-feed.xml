@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Made-up sample in the shape of the Substack podcast RSS. Used by the unit
+     tests and by `npm run verify`; never by a real deploy. -->
+<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0">
+  <channel>
+    <title><![CDATA[Sample Podcast]]></title>
+    <item>
+      <title><![CDATA[Newest & brightest]]></title>
+      <description><![CDATA[<p>The third sample episode.</p>]]></description>
+      <link>https://example.com/p/three</link>
+      <guid isPermaLink="false">post-3</guid>
+      <pubDate>Mon, 02 Nov 2026 10:00:00 GMT</pubDate>
+      <enclosure url="https://example.com/audio/three.mp3" length="0" type="audio/mpeg"/>
+      <itunes:image href="https://example.com/images/three.jpg"/>
+    </item>
+    <item>
+      <title><![CDATA[The middle one]]></title>
+      <description><![CDATA[The second sample episode.]]></description>
+      <link>https://example.com/p/two</link>
+      <guid>post-2</guid>
+      <pubDate>Mon, 05 Oct 2026 10:00:00 GMT</pubDate>
+      <enclosure url="https://example.com/audio/two.mp3" length="0" type="audio/mpeg"/>
+      <itunes:image href="https://example.com/images/two.jpg"/>
+    </item>
+    <item>
+      <title><![CDATA[Bare minimum]]></title>
+      <link>https://example.com/p/one</link>
+      <pubDate>Mon, 07 Sep 2026 10:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>
