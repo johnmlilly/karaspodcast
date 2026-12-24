@@ -2,6 +2,7 @@
 
 max_retries = 3
 timeout = 20
+max_redirects = 20
 accept = ["200..=299", "429"]
 exclude_all_private = true
 
