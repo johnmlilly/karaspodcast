@@ -34,7 +34,7 @@
     "@videojs/html": "^10.10.0",
     "a11y-slider": "^0.4.22",
     "astro": "^7.4.14",
-    "fast-xml-parser": "^5.12.1"
+    "fast-xml-parser": "^5.12.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
