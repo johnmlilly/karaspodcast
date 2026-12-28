@@ -47,7 +47,7 @@
   font-family: "Vegawanty";
   font-style: normal;
   font-weight: 400;
-  src: url('/assets/fonts/Vegawanty.woff') format("woff");
+  src: url('/assets/fonts/Vegawanty.woff2') format("woff2");
   font-display: swap;
 }
 
@@ -56,7 +56,7 @@
   font-family: "Brooklyn Normal";
   font-style: normal;
   font-weight: 400;
-  src: url('/assets/fonts/Brooklyn-Normal.woff') format("woff");
+  src: url('/assets/fonts/Brooklyn-Normal.woff2') format("woff2");
   font-display: swap;
 }
 
@@ -65,6 +65,6 @@
   font-family: "Outfit-Regular";
   font-style: normal;
   font-weight: 400;
-  src: url('/assets/fonts/Outfit-Regular.woff') format("woff");
+  src: url('/assets/fonts/Outfit-Regular.woff2') format("woff2");
   font-display: swap;
 }
