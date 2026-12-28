@@ -4,7 +4,9 @@ import { XMLParser } from 'fast-xml-parser';
 // network code so it can be unit tested; src/content.config.ts validates the
 // result against the episodes schema.
 export function parsePodcastFeed(xml: string) {
-  const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '' });
+  // parseTagValue off: otherwise a title like "316" becomes a number, which the
+  // episodes schema rejects, failing the build.
+  const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '', parseTagValue: false });
   const raw = parser.parse(xml)?.rss?.channel?.item ?? [];
   const items: any[] = Array.isArray(raw) ? raw : [raw];
 

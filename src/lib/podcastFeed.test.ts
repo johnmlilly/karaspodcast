@@ -41,6 +41,13 @@ describe('parsePodcastFeed', () => {
     expect(entries[0]).toMatchObject({ id: 'a', data: { title: 'Only', episodeNumber: 1 } });
   });
 
+  it.each(['316', '2027', '1e3', '0x10', 'true'])('keeps the text %j as a string', (text) => {
+    const [entry] = parsePodcastFeed(
+      feed(`<item><title><![CDATA[${text}]]></title><description>${text}</description><guid>a</guid></item>`),
+    );
+    expect(entry.data).toMatchObject({ title: text, description: text });
+  });
+
   it.each([
     ['no items', feed('')],
     ['an empty document', ''],
