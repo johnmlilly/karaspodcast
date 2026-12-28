@@ -11,7 +11,6 @@
   --fs-400: 1.0625rem;
   --fs-500: 1.375rem;
   --fs-600: 1.875rem;
-  --fs-700: 2rem;
   --fs-xl: 3rem;
 
   --ff-body: "Outfit-Regular", sans-serif;
@@ -21,7 +20,6 @@
 
   --fw-400: 400;
   --fw-700: 700;
-  --fw-900: 900;
   --clr-white: white;
   --clr-black-200: #403E40;
 
@@ -35,10 +33,6 @@
   --clr-accent-sand: #F4F1EE;
   --clr-accent-paper: #FCF9F7;
 
-  --clr-neutral-100: hsla(0, 0%, 100%, 1);
-  --clr-neutral-300: hsla(0, 0%, 50%, 1);
-  --clr-neutral-400: hsla(0, 0%, 40%, 1);
-  --clr-neutral-500: hsla(0, 0%, 60%, 1);
   --clr-neutral-900: hsla(0, 0%, 10%, 1);
 }
 
