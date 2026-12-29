@@ -50,6 +50,7 @@ const linkinbioSchema = z.object({
       eyebrow: z.string().optional(),
       title: z.string().optional(),
       tagline: z.string().optional(),
+      image: z.string().optional(),
       launchDate: z.string().optional(),
       notifyUrl: z.string().optional(),
       shopUrl: z.string().optional(),

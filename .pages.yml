@@ -76,6 +76,7 @@ content:
           - { name: eyebrow, label: Eyebrow, type: string }
           - { name: title, label: Title, type: string }
           - { name: tagline, label: Tagline, type: string }
+          - { name: image, label: Photo, type: image, options: { media: links } }
           - name: launchDate
             label: Launch Date
             type: date
