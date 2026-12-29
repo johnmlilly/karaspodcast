@@ -48,7 +48,7 @@ const lines = (text = '') => text.split('\n');
 
   {d.calendar.show && (
     <section class="panel countdown" id="countdown" data-launch={d.calendar.launchDate} data-shop-url={d.calendar.shopUrl}>
-      {calendar && <Image class="photo" src={calendar} alt={d.calendar.title ?? ''} width={480} />}
+      {calendar && <Image class="photo" id="cd-photo" hidden src={calendar} alt={d.calendar.title ?? ''} width={480} />}
       <p class="eyebrow">{d.calendar.eyebrow}</p>
       <h2>{d.calendar.title}</h2>
       <p id="cd-sub">{d.calendar.tagline}<span class="cd-releasing"><br />Releasing in:</span></p>

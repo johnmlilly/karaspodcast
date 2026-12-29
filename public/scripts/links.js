@@ -9,6 +9,7 @@
   const clock = document.getElementById("clock");
   const releasing = panel.querySelector(".cd-releasing");
   const btn = document.getElementById("cd-btn");
+  const photo = document.getElementById("cd-photo");
   const d = document.getElementById("cd-d");
   const h = document.getElementById("cd-h");
   const m = document.getElementById("cd-m");
@@ -16,6 +17,7 @@
 
   function launched() {
     clock.hidden = true;
+    if (photo) photo.hidden = false;
     if (releasing) releasing.remove();
     btn.textContent = "Shop the calendar";
     btn.href = panel.dataset.shopUrl || "#";
