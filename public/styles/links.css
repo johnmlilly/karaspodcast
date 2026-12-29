@@ -57,6 +57,11 @@ body.links-page {
 
 /* ---------- countdown ---------- */
 .countdown { background: var(--tan); }
+.countdown .photo {
+  display: block; width: calc(100% + 44px); max-width: none; height: auto;
+  margin: -26px -22px 22px; border-radius: 22px 22px 0 0;
+}
+.countdown .photo[hidden] { display: none; }
 .countdown .eyebrow { margin: 0 0 8px; }
 .clock { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
 .clock[hidden] { display: none; }
