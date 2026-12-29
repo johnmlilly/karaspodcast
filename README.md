@@ -86,8 +86,8 @@ One-time Cloudflare setup:
 3. **Workers Builds (optional):** connect this GitHub repo to the `karaspodcast`
    Worker so pushes to `main` deploy, and add a daily deploy-hook trigger to
    pick up new episodes.
-4. **Custom domain:** uncomment `routes` in `wrangler.jsonc` once the preview
-   is approved.
+4. **Custom domain:** attach karalorynlilly.com and www to the Worker in the
+   Cloudflare dashboard. They are not set in `wrangler.jsonc`.
 
 ## Editing content
 
